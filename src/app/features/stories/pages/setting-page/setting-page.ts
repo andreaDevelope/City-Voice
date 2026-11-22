@@ -1,14 +1,16 @@
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
-import { Story } from '../../models/story';
 import { SettingStoryCard } from '../../components/setting-story-card/setting-story-card';
-import { StoryStatus } from '../../enums/story-status';
 import { DesktopButtonFancy } from '../../../../shared/ui/desktop-buttons/desktop-button-fancy';
 import { Avatar } from '../../../../shared/ui/avatar/avatar';
 import { ProfileService } from '../../../profile/services/profile.service';
 import { UserProfileDto } from '../../../profile/models/user-profile.dto';
 import { StoryService } from '../../services/story.service';
 import { MyStoriesSummary } from '../../models/my-stories-summary';
+import { MyStoryItem } from '../../models/my-story';
+
+// Same page size as the public stories list
+const MY_STORIES_PAGE_SIZE = 10;
 
 @Component({
   standalone: true,
@@ -23,6 +25,11 @@ export class Setting implements OnInit {
 
   profile = signal<UserProfileDto | null>(null);
   summary = signal<MyStoriesSummary | null>(null);
+  myStories = signal<MyStoryItem[] | null>(null);
+  myStoriesError = signal(false);
+  hasNext = signal(false);
+  loadingMore = signal(false);
+  private currentPage = 0;
 
   // "–" until the profile arrives, then the neighborhood or its absence
   neighborhoodLabel = computed(() => {
@@ -37,57 +44,6 @@ export class Setting implements OnInit {
   label = 'RACCONTA LA TUA STORIA';
   microBottom = 'NO INFO PERSONALI';
   microTop = 'ANONIMO GARANTITO';
-  stories: Story[] = [
-    {
-      state: StoryStatus.PUBLISHED,
-      category: 'categoria1',
-      district: 'indirizzo1',
-      date: '25-02-2026',
-      title: 'TITOLO1',
-      description:
-        'Repudiandae cumque veritatis cupiditate eligendi explicabo sed ad natus nemo, deleniti quia, exercitationem sint nobis nisi tenet  Repudiandae cumque veritatis cupiditate eligendi explicabo sed ad natus nemo,',
-      storyContent:
-        'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Repudiandae cumque veritatis cupiditate eligendi explicabo sed ad natus nemo, deleniti quia, exercitationem sint nobis nisi tenetur commodi a iusto impedit maiores. Lorem ipsum dolor sit amet consectetur, adipisicing elit. Repudiandae cumque veritatis cupiditate eligendi explicabo sed ad natus nemo, deleniti quia, exercitationem sint nobis nisi tenetur commodi a iusto impedit maiores.',
-      username: 'user1',
-    },
-    {
-      state: StoryStatus.PUBLISHED,
-      category: 'categoria2',
-      district: 'indirizzo2',
-      date: '25-02-2026',
-      title: 'TITOLO2ghjeytvbj6u7jvb6rukjb6utvbuunvbrtynh6rtynr5ny',
-      description:
-        'Repudiandae cumque veritatis cupiditate eligendi explicabo sed ad natus nemo, deleniti quia, exercitationem sint nobis nisi tenet  Repudiandae cumque veritatis cupiditate eligendi explicabo sed ad natus nemo,',
-      storyContent:
-        'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Repudiandae cumque veritatis cupiditate eligendi explicabo sed ad natus nemo, deleniti quia, exercitationem sint nobis nisi tenetur commodi a iusto impedit maiores. Lorem ipsum dolor sit amet consectetur, adipisicing elit. Repudiandae cumque veritatis cupiditate eligendi explicabo sed ad natus nemo, deleniti quia, exercitationem sint nobis nisi tenetur commodi a iusto impedit maiores.',
-      username: 'user2',
-    },
-    {
-      state: StoryStatus.PUBLISHED,
-      category: 'categoria3',
-      district: 'indirizzo3',
-      date: '25-02-2026',
-      title: 'TITOLO3',
-      description:
-        'Repudiandae cumque veritatis cupiditate eligendi explicabo sed ad natus nemo, deleniti quia, exercitationem sint nobis nisi tenet  Repudiandae cumque veritatis cupiditate eligendi explicabo sed ad natus nemo,',
-      storyContent:
-        'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Repudiandae cumque veritatis cupiditate eligendi explicabo sed ad natus nemo, deleniti quia, exercitationem sint nobis nisi tenetur commodi a iusto impedit maiores. Lorem ipsum dolor sit amet consectetur, adipisicing elit. Repudiandae cumque veritatis cupiditate eligendi explicabo sed ad natus nemo, deleniti quia, exercitationem sint nobis nisi tenetur commodi a iusto impedit maiores.',
-      username: 'user3',
-    },
-    {
-      state: StoryStatus.PUBLISHED,
-      category: 'categoria4',
-      district: 'indirizzo',
-      date: '25-02-2026',
-      title: 'TITOLO4',
-      description:
-        'Repudiandae cumque veritatis cupiditate eligendi explicabo sed ad natus nemo, deleniti quia, exercitationem sint nobis nisi tenet  Repudiandae cumque veritatis cupiditate eligendi explicabo sed ad natus nemo,',
-      storyContent:
-        'Lorem ipsum dolor sit amet consectetur, adipisicing elit. Repudiandae cumque veritatis cupiditate eligendi explicabo sed ad natus nemo, deleniti quia, exercitationem sint nobis nisi tenetur commodi a iusto impedit maiores. Lorem ipsum dolor sit amet consectetur, adipisicing elit. Repudiandae cumque veritatis cupiditate eligendi explicabo sed ad natus nemo, deleniti quia, exercitationem sint nobis nisi tenetur commodi a iusto impedit maiores.',
-      username: 'user4',
-    },
-  ];
-
   ngOnInit(): void {
     this.profileService.getMyProfile().subscribe({
       next: (data) => this.profile.set(data),
@@ -97,5 +53,32 @@ export class Setting implements OnInit {
       next: (data) => this.summary.set(data),
       error: () => this.summary.set(null),
     });
+    this.storyService.getMyStories({ page: 0, size: MY_STORIES_PAGE_SIZE }).subscribe({
+      next: (response) => {
+        this.myStories.set(response.items);
+        this.hasNext.set(response.hasNext);
+        this.currentPage = response.page;
+      },
+      error: () => this.myStoriesError.set(true),
+    });
+  }
+
+  loadMore(): void {
+    if (this.loadingMore() || !this.hasNext()) {
+      return;
+    }
+    this.loadingMore.set(true);
+    this.storyService
+      .getMyStories({ page: this.currentPage + 1, size: MY_STORIES_PAGE_SIZE })
+      .subscribe({
+        next: (response) => {
+          this.myStories.update((current) => [...(current ?? []), ...response.items]);
+          this.hasNext.set(response.hasNext);
+          this.currentPage = response.page;
+          this.loadingMore.set(false);
+        },
+        // Keeps the items loaded so far; the button stays available to retry
+        error: () => this.loadingMore.set(false),
+      });
   }
 }

@@ -100,14 +100,23 @@
         <app-desktop-button-fancy [label]="label"></app-desktop-button-fancy>
       </div>
       <section class="setting-story-list">
-        <h3>LE TUE SEGNALAZIONI</h3>
+        <h3>I TUOI CONTRIBUTI</h3>
         <div class="story-list-container">
-          @if (stories.length > 0) {
-            @for (s of stories; track $index) {
-              <app-setting-story-card [story]="s"></app-setting-story-card>
+          @if (myStoriesError()) {
+            <p class="list-message">Non è stato possibile caricare i tuoi contributi.</p>
+          } @else if (myStories(); as stories) {
+            @if (stories.length === 0) {
+              <p class="list-message">Non hai ancora nessun contributo</p>
+            } @else {
+              @for (story of stories; track story.id) {
+                <app-setting-story-card [story]="story" />
+              }
             }
-          } @else {
-            <p>0 storie publicate</p>
+          }
+          @if (hasNext()) {
+            <button type="button" class="list-more" [disabled]="loadingMore()" (click)="loadMore()">
+              Carica altri
+            </button>
           }
         </div>
       </section>

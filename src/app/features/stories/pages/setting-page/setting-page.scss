@@ -225,6 +225,26 @@ section {
       border-radius: 0.5em;
       margin-inline: auto;
     }
+
+    .list-message {
+      padding: var(--space-6) var(--space-4);
+      color: var(--testo-discreto);
+      font-size: var(--font-size-small);
+      text-align: center;
+    }
+
+    .list-more {
+      min-height: var(--control-height);
+      padding: var(--space-3);
+      font-size: var(--font-size-small);
+      font-weight: var(--font-weight-bold);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+
+      &:disabled {
+        opacity: 0.55;
+      }
+    }
   }
 }
 
