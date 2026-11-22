@@ -10,7 +10,9 @@
     <div class="hero box">
       <app-avatar class="hero-avatar" [symbol]="profile()?.symbol" [color]="profile()?.color" />
       <h3 class="user-name">{{ profile()?.username }}</h3>
-      <p class="quartiere">{{ profile()?.neighborhood || 'Quartiere non impostato' }}, Roma</p>
+      <p class="quartiere">
+        {{ profile()?.neighborhood?.name || 'Quartiere non impostato' }}, Roma
+      </p>
       <div class="featured-badges" role="group" aria-label="Badge in evidenza">
         @for (slot of featuredSlots(); track $index) {
           @if (slot) {

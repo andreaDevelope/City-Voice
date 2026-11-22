@@ -1,25 +1,42 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { Story } from '../../models/story';
 import { SettingStoryCard } from '../../components/setting-story-card/setting-story-card';
 import { StoryStatus } from '../../enums/story-status';
 import { DesktopButtonFancy } from '../../../../shared/ui/desktop-buttons/desktop-button-fancy';
-import { User } from '../../models/user';
+import { Avatar } from '../../../../shared/ui/avatar/avatar';
+import { ProfileService } from '../../../profile/services/profile.service';
+import { UserProfileDto } from '../../../profile/models/user-profile.dto';
+import { StoryService } from '../../services/story.service';
+import { MyStoriesSummary } from '../../models/my-stories-summary';
 
 @Component({
   standalone: true,
   selector: 'app-setting',
-  imports: [SettingStoryCard, DesktopButtonFancy],
+  imports: [SettingStoryCard, DesktopButtonFancy, Avatar, DatePipe],
   templateUrl: './setting-page.html',
   styleUrl: './setting-page.scss',
 })
-export class Setting {
+export class Setting implements OnInit {
+  private profileService = inject(ProfileService);
+  private storyService = inject(StoryService);
+
+  profile = signal<UserProfileDto | null>(null);
+  summary = signal<MyStoriesSummary | null>(null);
+
+  // "–" until the profile arrives, then the neighborhood or its absence
+  neighborhoodLabel = computed(() => {
+    const profile = this.profile();
+    if (!profile) return '–';
+    const neighborhood = profile.neighborhood;
+    return neighborhood
+      ? `${neighborhood.name} · ${neighborhood.municipioLabel}`
+      : 'Nessun quartiere';
+  });
+
   label = 'RACCONTA LA TUA STORIA';
   microBottom = 'NO INFO PERSONALI';
   microTop = 'ANONIMO GARANTITO';
-  user: User = {
-    username: 'user1',
-    inscriction: 'Settembre 2025',
-  };
   stories: Story[] = [
     {
       state: StoryStatus.PUBLISHED,
@@ -70,4 +87,15 @@ export class Setting {
       username: 'user4',
     },
   ];
+
+  ngOnInit(): void {
+    this.profileService.getMyProfile().subscribe({
+      next: (data) => this.profile.set(data),
+      error: () => this.profile.set(null),
+    });
+    this.storyService.getMySummary().subscribe({
+      next: (data) => this.summary.set(data),
+      error: () => this.summary.set(null),
+    });
+  }
 }

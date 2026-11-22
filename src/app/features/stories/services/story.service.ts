@@ -3,6 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
 import { CreateStoryRequest, StoryResponse } from '../models/story-submission';
 import { CategoryCount, PageResponse, StoryCardItem } from '../models/story-feed';
+import { MyStoriesSummary } from '../models/my-stories-summary';
 
 @Injectable({
   providedIn: 'root',
@@ -30,5 +31,9 @@ export class StoryService {
 
   getCategoryCounts() {
     return this.http.get<CategoryCount[]>(`${this.publicStoriesUrl}/categories`);
+  }
+
+  getMySummary() {
+    return this.http.get<MyStoriesSummary>(`${this.storiesUrl}/mine/summary`);
   }
 }

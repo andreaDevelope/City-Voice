@@ -45,6 +45,11 @@
     height: 100%;
     border-radius: 50%;
     background: #0b1220;
+
+    // Ring is 45px with 2px padding: the shared avatar fills the inner 41px
+    app-avatar {
+      --avatar-size: 41px;
+    }
   }
 
   &::after {

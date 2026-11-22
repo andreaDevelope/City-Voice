@@ -3,11 +3,13 @@
   <div>
     <section class="setting-header">
       <div class="avatar">
-        <div class="avatar-ring">🏙️</div>
+        <div class="avatar-ring">
+          <app-avatar [symbol]="profile()?.symbol" [color]="profile()?.color" />
+        </div>
       </div>
       <div>
         <div>
-          <h3>aaa</h3>
+          <h3>{{ profile()?.username }}</h3>
         </div>
         <div class="story-card-meta">
           <div class="story-card-location">
@@ -30,35 +32,7 @@
                 <circle cx="12" cy="10" r="3" />
               </svg>
             </span>
-            <p>sottocasa</p>
-          </div>
-          <div class="story-card-date">
-            <span>
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="12"
-                height="12"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-calendar-days-icon lucide-calendar-days"
-              >
-                <path d="M8 2v4" />
-                <path d="M16 2v4" />
-                <rect width="18" height="18" x="3" y="4" rx="2" />
-                <path d="M3 10h18" />
-                <path d="M8 14h.01" />
-                <path d="M12 14h.01" />
-                <path d="M16 14h.01" />
-                <path d="M8 18h.01" />
-                <path d="M12 18h.01" />
-                <path d="M16 18h.01" />
-              </svg>
-            </span>
-            <p>10-02-2026</p>
+            <p>{{ neighborhoodLabel() }}</p>
           </div>
         </div>
       </div>
@@ -89,24 +63,26 @@
         <h3>LA TUA VOCE</h3>
         <div>
           <div class="voice-count-container">
-            <p class="voice-count">7</p>
+            <p class="voice-count">{{ summary()?.total ?? '–' }}</p>
             <p>contributi</p>
           </div>
-          <p>hai contribuito con <strong>... segnalazioni</strong> alla città</p>
+          <p>
+            storie e segnalazioni pubblicate: <strong>{{ summary()?.published ?? '–' }}</strong>
+          </p>
         </div>
         <div class="divider"></div>
         <div class="hero-footer">
           <div class="info-count">
-            <p class="info-count-data">2</p>
-            <p>Quartieri</p>
+            <p class="info-count-data">{{ summary()?.municipi ?? '–' }}</p>
+            <p>Municipi</p>
           </div>
           <div class="info-count">
-            <p class="info-count-data info-count-err">0</p>
-            <p>Non Approvati</p>
+            <p class="info-count-data info-count-err">{{ summary()?.blocked ?? '–' }}</p>
+            <p>Bloccati</p>
           </div>
           <div class="info-count">
-            <p class="info-count-data">4/4/26</p>
-            <p>Membro dal</p>
+            <p class="info-count-data">{{ (profile()?.memberSince | date: 'MMMM y') ?? '–' }}</p>
+            <p>Membro da</p>
           </div>
         </div>
       </div>
@@ -115,7 +91,7 @@
           <h3>LA TUA VOCE</h3>
           <div>
             <div class="voice-count-container">
-              <p class="voice-count-editorial">7</p>
+              <p class="voice-count-editorial">{{ summary()?.total ?? '–' }}</p>
               <p class="voice-count-container-text">contributi alla città</p>
             </div>
             <p>Ogni segnalazione è un atto di cura per Roma</p>
@@ -141,10 +117,12 @@
     <div class="user-meta">
       <div class="user-meta-header">
         <div class="avatar">
-          <div class="avatar-ring">🏙️</div>
+          <div class="avatar-ring">
+            <app-avatar [symbol]="profile()?.symbol" [color]="profile()?.color" />
+          </div>
         </div>
         <div class="user-data">
-          <p class="username">{{ stories[0].username }}</p>
+          <p class="username">{{ profile()?.username }}</p>
           <div class="story-card-location">
             <span>
               <svg
@@ -165,21 +143,29 @@
                 <circle cx="12" cy="10" r="3" />
               </svg>
             </span>
-            <p>sottocasa</p>
+            <p>{{ neighborhoodLabel() }}</p>
           </div>
         </div>
       </div>
       <div class="divider"></div>
       <div class="user-meta-footer">
-        <p>Membro dal {{ user.inscriction }}</p>
+        <p>Membro da {{ (profile()?.memberSince | date: 'MMMM y') ?? '–' }}</p>
       </div>
     </div>
     <div class="user-statistics">
       <h4>STATISTICHE</h4>
-      <p>Contributi totali <span>10</span></p>
-      <p>Publicati <span>1</span></p>
-      <p>In revisione <span>9</span></p>
-      <p>Quartieri coperti<span>1</span></p>
+      <p>
+        Contributi totali <span>{{ summary()?.total ?? '–' }}</span>
+      </p>
+      <p>
+        Pubblicati <span>{{ summary()?.published ?? '–' }}</span>
+      </p>
+      <p>
+        In revisione <span>{{ summary()?.inReview ?? '–' }}</span>
+      </p>
+      <p>
+        Bloccati <span>{{ summary()?.blocked ?? '–' }}</span>
+      </p>
     </div>
     <div class="info">
       Le tue segnalazioni sono pubbliche ma il tuo profilo resta anonimo. City Voice non raccoglie
