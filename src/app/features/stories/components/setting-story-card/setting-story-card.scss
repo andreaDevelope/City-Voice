@@ -70,6 +70,9 @@ h2 {
 @include da-desktop {
   .story-card-container {
     max-width: 2000px;
+    &:active {
+      scale: 0.99;
+    }
   }
 
   h2,
