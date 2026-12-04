@@ -1,0 +1,229 @@
+@use 'styles/breakpoints' as *;
+
+// Local values copied from featured-badges-dialog: no project token exists for them yet
+:host {
+  --surface: color-mix(in srgb, var(--testo-principale) 3%, var(--sfondo-secondario));
+  --border: color-mix(in srgb, var(--testo-principale) 14%, var(--sfondo-secondario));
+  --error-text: color-mix(in srgb, var(--rosso-azione) 55%, var(--testo-principale));
+  --font-size-help: 0.8125rem;
+  --font-size-heading: 1.875rem;
+  --font-size-heading-desktop: 2.125rem;
+  --radius-sheet: 1rem;
+  --dialog-width: 32rem;
+}
+
+// Mobile: bottom sheet. Desktop: centered dialog.
+// The content is short, so nothing scrolls inside the dialog. Overflow stays visible
+// because the district-select dropdown is absolutely positioned and must not be clipped
+// by the dialog box (the browser default for a modal dialog is overflow: auto).
+.neighborhood-dialog {
+  position: fixed;
+  inset: 0;
+  width: calc(100% - var(--space-8));
+  max-width: var(--dialog-width);
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 1px solid var(--border);
+  border-bottom: 0;
+  border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  background: var(--sfondo-secondario);
+  color: var(--testo-principale);
+  font-size: var(--font-size-body);
+  line-height: 1.5;
+  color-scheme: dark;
+
+  &::backdrop {
+    background: rgb(0 0 0 / 72%);
+    backdrop-filter: blur(5px);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--testo-principale);
+    outline-offset: 4px;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  svg {
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @include da-desktop {
+    inset: 0;
+    width: calc(100% - var(--space-10));
+    max-width: var(--dialog-width);
+    margin: auto;
+    border-bottom: 1px solid var(--border);
+    border-radius: var(--radius-sheet);
+    box-shadow: 0 32px 100px rgb(0 0 0 / 45%);
+  }
+}
+
+/* Header */
+
+.neighborhood-header {
+  position: relative;
+  padding: var(--space-6) var(--space-5) 0;
+
+  @include da-desktop {
+    padding: var(--space-8) var(--space-8) 0;
+  }
+}
+
+.neighborhood-title {
+  padding-right: var(--space-8);
+  color: var(--testo-principale);
+  font-size: var(--font-size-heading);
+  font-weight: var(--font-weight-display);
+  line-height: var(--line-height-title);
+  letter-spacing: -0.055em;
+
+  @include da-desktop {
+    font-size: var(--font-size-heading-desktop);
+  }
+}
+
+.neighborhood-help {
+  max-width: 31rem;
+  margin-top: var(--space-3);
+  color: var(--testo-secondario);
+  font-size: var(--font-size-help);
+  line-height: 1.75;
+}
+
+.neighborhood-close {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: var(--control-height);
+  height: var(--control-height);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--testo-secondario);
+
+  &:hover {
+    background: var(--surface);
+    color: var(--testo-principale);
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  @include da-desktop {
+    top: var(--space-4);
+    right: var(--space-4);
+  }
+}
+
+/* Body */
+
+.neighborhood-body {
+  padding: var(--space-6) var(--space-5);
+
+  @include da-desktop {
+    padding: var(--space-6) var(--space-8);
+  }
+}
+
+// Small text link: the global button style is full width and scales on press
+.neighborhood-remove {
+  width: auto;
+  margin-top: var(--space-3);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--rosso-azione);
+  font-size: var(--font-size-small);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+
+  &:active {
+    scale: 1;
+  }
+
+  &:disabled {
+    opacity: 0.55;
+  }
+}
+
+/* Error and footer */
+
+.neighborhood-error {
+  margin-top: var(--space-4);
+  padding: var(--space-3);
+  border: 1px solid color-mix(in srgb, var(--rosso-azione) 45%, transparent);
+  border-radius: var(--radius-button);
+  background: color-mix(in srgb, var(--rosso-azione) 8%, transparent);
+  color: var(--error-text);
+  font-size: var(--font-size-help);
+}
+
+.neighborhood-footer {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+  padding-bottom: max(var(--space-4), env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  background: var(--sfondo-secondario);
+
+  @include da-desktop {
+    grid-template-columns: 1fr 1fr;
+    padding: var(--space-5) var(--space-8);
+  }
+}
+
+.neighborhood-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: var(--space-12);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: var(--testo-principale);
+  font-size: var(--font-size-help);
+  font-weight: var(--font-weight-bold);
+  transition:
+    background var(--transition-time),
+    border-color var(--transition-time);
+
+  &:hover:not(:disabled) {
+    background: var(--surface);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+  }
+}
+
+.neighborhood-button-primary {
+  border-color: var(--rosso-denuncia);
+  background: var(--rosso-denuncia);
+
+  &:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--rosso-denuncia) 85%, var(--rosso-azione));
+    background: color-mix(in srgb, var(--rosso-denuncia) 85%, var(--rosso-azione));
+  }
+}

@@ -8,6 +8,7 @@ import { UserProfileDto } from '../../../profile/models/user-profile.dto';
 import { StoryService } from '../../services/story.service';
 import { MyStoriesSummary } from '../../models/my-stories-summary';
 import { MyStoryItem } from '../../models/my-story';
+import { NeighborhoodDialog } from '../../components/neighborhood-dialog/neighborhood-dialog';
 
 // Same page size as the public stories list
 const MY_STORIES_PAGE_SIZE = 10;
@@ -15,7 +16,7 @@ const MY_STORIES_PAGE_SIZE = 10;
 @Component({
   standalone: true,
   selector: 'app-setting',
-  imports: [SettingStoryCard, DesktopButtonFancy, Avatar, DatePipe],
+  imports: [SettingStoryCard, DesktopButtonFancy, Avatar, DatePipe, NeighborhoodDialog],
   templateUrl: './setting-page.html',
   styleUrl: './setting-page.scss',
 })
@@ -29,6 +30,7 @@ export class Setting implements OnInit {
   myStoriesError = signal(false);
   hasNext = signal(false);
   loadingMore = signal(false);
+  neighborhoodDialogOpen = signal(false);
   private currentPage = 0;
 
   // "–" until the profile arrives, then the neighborhood or its absence
@@ -80,5 +82,18 @@ export class Setting implements OnInit {
         // Keeps the items loaded so far; the button stays available to retry
         error: () => this.loadingMore.set(false),
       });
+  }
+
+  openNeighborhoodDialog(): void {
+    this.neighborhoodDialogOpen.set(true);
+  }
+
+  // The response is the whole profile: both location labels follow through neighborhoodLabel
+  onNeighborhoodSaved(updated: UserProfileDto): void {
+    this.profile.set(updated);
+  }
+
+  onNeighborhoodClosed(): void {
+    this.neighborhoodDialogOpen.set(false);
   }
 }

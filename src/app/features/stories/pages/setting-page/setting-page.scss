@@ -70,7 +70,9 @@
   align-items: center;
   gap: 1em;
 
-  p {
+  // The location button keeps the muted colour the label had as a <p>
+  p,
+  .location-edit {
     color: var(--testo-discreto);
   }
 }
@@ -83,6 +85,46 @@
   font-size: 0.6em;
   margin-top: 1em;
   font-style: italic;
+}
+
+// Location label that opens the neighborhood dialog, in the mobile header and the desktop card
+.location-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  color: inherit;
+
+  // The global span rule sets its own colour: inherit it so hover reaches the text too
+  span {
+    color: inherit;
+  }
+
+  svg {
+    width: 0.9em;
+    height: 0.9em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+  }
+
+  &:hover:not(:disabled) {
+    color: var(--testo-secondario);
+  }
+
+  &:active {
+    scale: 1;
+  }
+
+  // The global reset removes every focus outline
+  &:focus-visible {
+    outline: 1px solid currentColor;
+    outline-offset: 2px;
+  }
 }
 
 .badges {

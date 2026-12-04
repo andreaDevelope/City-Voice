@@ -1,0 +1,53 @@
+<dialog
+  #dialog
+  class="neighborhood-dialog"
+  aria-labelledby="neighborhood-title"
+  aria-describedby="neighborhood-help"
+  (cancel)="onCancel($event)"
+  (close)="onClose()"
+>
+  <header class="neighborhood-header">
+    <h2 id="neighborhood-title" class="neighborhood-title">Il tuo quartiere</h2>
+    <p id="neighborhood-help" class="neighborhood-help">
+      Facoltativo: puoi cambiarlo o toglierlo quando vuoi.
+    </p>
+    <button class="neighborhood-close" type="button" aria-label="Chiudi" (click)="close()">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="m7 7 10 10M17 7 7 17" />
+      </svg>
+    </button>
+  </header>
+
+  <div class="neighborhood-body">
+    <app-district-select [formControl]="control" [optional]="true" [hint]="null" />
+
+    @if (current()) {
+      <button class="neighborhood-remove" type="button" [disabled]="saving()" (click)="remove()">
+        Rimuovi quartiere
+      </button>
+    }
+
+    @if (error(); as message) {
+      <p class="neighborhood-error" role="alert">{{ message }}</p>
+    }
+  </div>
+
+  <footer class="neighborhood-footer">
+    <button class="neighborhood-button" type="button" [disabled]="saving()" (click)="close()">
+      Annulla
+    </button>
+    <button
+      class="neighborhood-button neighborhood-button-primary"
+      type="button"
+      [disabled]="saving() || isUnchanged()"
+      [attr.aria-busy]="saving() || null"
+      (click)="save()"
+    >
+      @if (saving()) {
+        Salvataggio…
+      } @else {
+        Salva
+      }
+    </button>
+  </footer>
+</dialog>

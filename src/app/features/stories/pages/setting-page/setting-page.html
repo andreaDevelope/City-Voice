@@ -32,7 +32,21 @@
                 <circle cx="12" cy="10" r="3" />
               </svg>
             </span>
-            <p>{{ neighborhoodLabel() }}</p>
+            <button
+              type="button"
+              class="location-edit"
+              [attr.aria-label]="'Modifica quartiere: ' + neighborhoodLabel()"
+              [disabled]="!profile()"
+              (click)="openNeighborhoodDialog()"
+            >
+              <span>{{ neighborhoodLabel() }}</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path
+                  d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                />
+                <path d="m15 5 4 4" />
+              </svg>
+            </button>
           </div>
         </div>
       </div>
@@ -152,7 +166,21 @@
                 <circle cx="12" cy="10" r="3" />
               </svg>
             </span>
-            <p>{{ neighborhoodLabel() }}</p>
+            <button
+              type="button"
+              class="location-edit"
+              [attr.aria-label]="'Modifica quartiere: ' + neighborhoodLabel()"
+              [disabled]="!profile()"
+              (click)="openNeighborhoodDialog()"
+            >
+              <span>{{ neighborhoodLabel() }}</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path
+                  d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                />
+                <path d="m15 5 4 4" />
+              </svg>
+            </button>
           </div>
         </div>
       </div>
@@ -182,3 +210,11 @@
     </div>
   </section>
 </div>
+
+@if (neighborhoodDialogOpen()) {
+  <app-neighborhood-dialog
+    [current]="profile()?.neighborhood ?? null"
+    (saved)="onNeighborhoodSaved($event)"
+    (closed)="onNeighborhoodClosed()"
+  />
+}
