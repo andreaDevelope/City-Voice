@@ -1,7 +1,12 @@
 <!-- eslint-disable @angular-eslint/template/interactive-supports-focus -->
 <!-- eslint-disable @angular-eslint/template/click-events-have-key-events -->
 <div class="field">
-  <label [for]="baseId">Quartiere <span class="required">*</span></label>
+  <label [for]="baseId">
+    Quartiere
+    @if (!optional()) {
+      <span class="required">*</span>
+    }
+  </label>
 
   <div class="district-control">
     <input
@@ -16,6 +21,7 @@
       [attr.aria-controls]="listId"
       [attr.aria-activedescendant]="activeOptionId()"
       [attr.aria-invalid]="invalid()"
+      [attr.aria-required]="!optional()"
       [value]="displayValue()"
       [disabled]="disabled()"
       (input)="onInput($event)"
@@ -79,7 +85,7 @@
     <p class="field-error">
       Impossibile caricare i quartieri. Riprova tra poco e ricarica la pagina.
     </p>
-  } @else {
-    <p class="field-hint">Nessun indirizzo richiesto.</p>
+  } @else if (hint() !== null) {
+    <p class="field-hint">{{ hint() }}</p>
   }
 </div>

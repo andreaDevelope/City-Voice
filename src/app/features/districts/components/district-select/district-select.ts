@@ -29,6 +29,9 @@ export class DistrictSelect implements ControlValueAccessor {
   private districtService = inject(DistrictService);
 
   readonly invalid = input(false);
+  // The report form needs the field; the profile uses it as an optional choice
+  readonly optional = input(false);
+  readonly hint = input<string | null>('Nessun indirizzo richiesto.');
 
   protected readonly baseId = `district-select-${nextId++}`;
   protected readonly listId = `${this.baseId}-list`;

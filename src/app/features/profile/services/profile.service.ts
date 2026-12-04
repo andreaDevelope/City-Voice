@@ -21,6 +21,10 @@ export class ProfileService {
     return this.http.put<VisualIdentityDto>(`${this.baseUrl}/visual-identity`, data);
   }
 
+  updateNeighborhood(districtId: number | null): Observable<UserProfileDto> {
+    return this.http.put<UserProfileDto>(`${this.baseUrl}/neighborhood`, { districtId });
+  }
+
   getMyProfile() {
     return this.http.get<UserProfileDto>(`${this.baseUrl}/me`);
   }
