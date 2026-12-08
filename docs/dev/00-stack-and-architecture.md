@@ -86,6 +86,14 @@ Limit: the diff runs only on `/racconta`. Comments and reactions are not wired y
 
 The counters and the latest stories come from real data: `GET /public/stats` through a service of the home feature, and the three most recent items from the public feed through `StoryService`. The home uses a service from another feature because it is a page that gathers content from several places; duplicating it would add nothing. Both calls start on the server, so the data arrives in the rendered HTML and the browser does not repeat them. On error the counters show "–" and the latest stories section is hidden.
 
+## Contributions page (`/setting`)
+
+- **Three separate sources**: `/profile/me` for identity and "Membro dal", `/stories/mine/summary` for the stats, `/stories/mine` for the list (every status, paginated). Each call handles its own error, so if one fails the rest of the page stays visible.
+- **"In revisione" includes "changes requested"**: for the reader it is the same situation, the content is not public yet.
+- **The neighborhood is picked from a dialog centered on mobile too**, not from a bottom sheet like the featured badges one: the content is short and the district dropdown opens downward.
+- **The dialog lives in `stories`**, next to the page, to avoid a profile → districts dependency. `district-select` has an `optional` input so it can be used outside the report form.
+- **Known limits**: the page lives in `stories` although it is about the profile, and its markup is duplicated between mobile and desktop. Both are in the backlog.
+
 ## Featured badges
 
 **Where.** The dialog lives only in the profile feature. It opens from the "Modifica" button in the hero, or from "Mettilo in evidenza" in the badge-unlocked dialog, which navigates to `/profilo?evidenzia=<id>`. The parameter is removed right after the dialog opens, so a refresh or the back button does not reopen it.

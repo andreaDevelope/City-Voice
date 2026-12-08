@@ -33,6 +33,10 @@ Quando sblocchi un badge nuovo, puoi metterlo in evidenza subito con Mettilo in 
 
 Gli altri restano nella tua collezione.
 
+## I tuoi contributi
+
+Nella pagina dei tuoi contributi trovi tutto quello che hai pubblicato, con il suo stato. Puoi anche indicare il tuo quartiere: è facoltativo, e puoi cambiarlo o toglierlo quando vuoi toccando il nome del quartiere, oppure "Nessun quartiere".
+
 ## Perché la gamification
 
 Serve a dare valore a chi contribuisce con continuità: in una piattaforma anonima, dove nessuno può costruire reputazione col proprio nome.
