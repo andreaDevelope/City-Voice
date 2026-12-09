@@ -78,7 +78,7 @@
       <div class="missioni-container2">
         @if (getProgressFor(cat.key); as p) {
           <div class="missioni-badges" [class]="'missioni-' + cat.cssClass + '-badges'">
-            <div class="badge"></div>
+            <app-badge-medallion [category]="p.category" [level]="p.currentBadge.sequenceOrder" />
             <div class="badge-details-container">
               <div class="badge-name">{{ p.currentBadge.name }}</div>
               <div class="badge-description">{{ p.currentBadge.description }}</div>
@@ -136,7 +136,11 @@
           <div class="divider2"></div>
           @if (p.nextBadge) {
             <div class="missioni-badges locked" [class]="'missioni-' + cat.cssClass + '-badges'">
-              <div class="badge"></div>
+              <app-badge-medallion
+                [category]="p.category"
+                [level]="p.nextBadge.sequenceOrder"
+                [locked]="true"
+              />
               <div class="badge-details-container">
                 <div class="badge-name">{{ p.nextBadge.name }}</div>
                 <div class="badge-description">{{ p.nextBadge.description }}</div>

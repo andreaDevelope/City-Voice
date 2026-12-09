@@ -28,6 +28,11 @@
   color: var(--badge-color);
 
   @include category-color(--badge-color);
+
+  // Higher specificity than the per-category rule, so it wins regardless of order
+  &.is-locked[data-category] {
+    --badge-color: var(--testo-discreto);
+  }
 }
 
 .medallion-icon {

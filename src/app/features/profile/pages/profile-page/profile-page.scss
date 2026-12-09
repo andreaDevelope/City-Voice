@@ -265,6 +265,9 @@ main {
   }
 
   .missioni-container2 {
+    // Mission rows: medallion a bit larger than the hero ones
+    --medallion-size: 2.5rem;
+
     background-color: var(--sfondo-secondario);
     border-radius: 12px;
   }
@@ -285,10 +288,10 @@ main {
     align-items: center;
     justify-content: space-between;
     padding-inline: 0.8em;
-    padding-block: 0.5em;
+    padding-block: 0.75em;
     width: 100%;
-    .badge {
-      background-color: var(--rosso-denuncia);
+    app-badge-medallion {
+      flex-shrink: 0;
     }
   }
 
@@ -348,10 +351,6 @@ main {
       transform: scale(1.1);
       background-color: var(--colore-impatto);
     }
-  }
-
-  .missioni-badges.locked {
-    opacity: 0.8;
   }
 
   .in-progress-status {
