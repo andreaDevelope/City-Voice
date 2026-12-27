@@ -92,6 +92,7 @@
     class="create-missions"
     [progress]="missionsProgress()"
     [loggedIn]="isLoggedIn()"
+    [previousProgress]="result() ? previousProgress() : null"
   />
   @if (unlocked().length > 0) {
     <app-badge-unlocked-dialog [badges]="unlocked()" (closed)="closeBadgeDialog()" />

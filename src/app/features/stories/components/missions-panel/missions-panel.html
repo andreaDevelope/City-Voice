@@ -21,6 +21,7 @@
             <app-progress-dots
               [counter]="p.counter"
               [threshold]="p.currentBadge.missionThreshold"
+              [previousCounter]="row.previousCounter"
             />
             @if (p.nextBadge; as next) {
               <p class="mission-next">
