@@ -86,6 +86,8 @@ Limit: the diff runs only on `/racconta`. Comments and reactions are not wired y
 
 The counters and the latest stories come from real data: `GET /public/stats` through a service of the home feature, and the three most recent items from the public feed through `StoryService`. The home uses a service from another feature because it is a page that gathers content from several places; duplicating it would add nothing. Both calls start on the server, so the data arrives in the rendered HTML and the browser does not repeat them. On error the counters show "–" and the latest stories section is hidden.
 
+On desktop the "La nostra comunità" panel shows members, stories and reports separately; on mobile stories and reports are a single number. "Visits" and "solved problems" were removed because no data backs them.
+
 ## Contributions page (`/setting`)
 
 - **Three separate sources**: `/profile/me` for identity and "Membro dal", `/stories/mine/summary` for the stats, `/stories/mine` for the list (every status, paginated). Each call handles its own error, so if one fails the rest of the page stays visible.
@@ -93,6 +95,14 @@ The counters and the latest stories come from real data: `GET /public/stats` thr
 - **The neighborhood is picked from a dialog centered on mobile too**, not from a bottom sheet like the featured badges one: the content is short and the district dropdown opens downward.
 - **The dialog lives in `stories`**, next to the page, to avoid a profile → districts dependency. `district-select` has an `optional` input so it can be used outside the report form.
 - **Known limits**: the page lives in `stories` although it is about the profile, and its markup is duplicated between mobile and desktop. Both are in the backlog.
+
+## Missions panel (`/racconta`, desktop)
+
+- **Presentational component** (`stories/components/missions-panel`): it receives progress and login state from the page and makes no calls of its own. The page passes the progress returned by the submission when there is one, otherwise the one loaded on open, so the panel updates right away.
+- **Reuses** `badge-medallion` and `progress-dots`; the per-category colour comes from the `_mission-categories` partial.
+- **Anonymous users** have no progress and the backend has no public badge list, so they see grey medallions at level I and a line on how to progress (`hint` in `MISSION_CATEGORY_META`).
+- **Visibility and position** (only `da-desktop`, sticky at the top) are decided by the page, not by the component.
+- **`progress-dots`** accepts an optional `previousCounter`: dots lit since then get a one-time highlight.
 
 ## Featured badges
 

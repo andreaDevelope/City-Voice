@@ -18,6 +18,8 @@ Quando entri in Racconta scegli da dove partire.
 
 Il quartiere serve solo alle segnalazioni e non chiede indirizzi: basta il nome con cui lo chiami.
 
+Su computer, accanto al form trovi le tue missioni: per ognuna vedi a che punto sei e qual è il prossimo badge. Se non hai ancora un account, ti mostrano come si avanza.
+
 ## Cosa evitare
 
 City Voice serve a raccontare fatti, luoghi, disservizi, esperienze. Non serve ad accusare persone specifiche.
