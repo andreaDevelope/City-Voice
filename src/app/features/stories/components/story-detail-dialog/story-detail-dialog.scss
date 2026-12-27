@@ -35,6 +35,9 @@
   --start: max(var(--gutter), env(safe-area-inset-left));
   --end: max(var(--gutter), env(safe-area-inset-right));
   --bottom: env(safe-area-inset-bottom, 0px);
+  // Drag to dismiss: the TS reads --sheet-drag, so the breakpoint stays in the SCSS
+  --sheet-drag: 1;
+  --drag-y: 0px;
 
   position: fixed;
   inset: auto 0 0;
@@ -53,6 +56,10 @@
   color: var(--testo-principale);
   font-size: var(--font-size-base);
   line-height: 1.5;
+  // Separate from transform: the open and close animations keep their own transform
+  translate: 0 var(--drag-y);
+  // Snap back after a short drag
+  transition: translate 240ms var(--spring);
 
   &[open] {
     display: flex;
@@ -67,6 +74,11 @@
     &::backdrop {
       animation: detail-fade 260ms ease-in reverse both;
     }
+  }
+
+  // Follows the finger with no lag
+  &.is-dragging {
+    transition: none;
   }
 
   &::backdrop {
@@ -96,6 +108,7 @@
 
   @include da-desktop {
     --bottom: 0px;
+    --sheet-drag: 0;
 
     inset: 0;
     width: min(var(--dialog-width), calc(100% - var(--space-12)));
@@ -129,6 +142,8 @@
   border-bottom: 1px solid var(--border-subtle);
   background: color-mix(in srgb, var(--sfondo-secondario) 55%, transparent);
   backdrop-filter: blur(10px);
+  // A touch that starts here moves the sheet: it never scrolls the content or the page
+  touch-action: none;
 
   .is-story & {
     border-color: var(--story-rule);
@@ -137,6 +152,7 @@
 
   @include da-desktop {
     padding-block: var(--space-2);
+    touch-action: auto;
   }
 }
 
@@ -758,5 +774,9 @@
   .story-detail[open] .detail-tape::before,
   .story-detail[open] .detail-stamp {
     animation: none;
+  }
+
+  .story-detail {
+    transition: none;
   }
 }

@@ -9,9 +9,15 @@
   (close)="onClose()"
 >
   <div class="detail-scroll" role="region" aria-label="Contenuto del dettaglio" tabindex="0">
-    <header class="detail-toolbar">
+    <header
+      class="detail-toolbar"
+      (pointerdown)="onDragStart($event)"
+      (pointermove)="onDragMove($event)"
+      (pointerup)="onDragEnd($event)"
+      (pointercancel)="onDragEnd($event)"
+    >
       <span class="detail-handle" aria-hidden="true"></span>
-      <button type="button" class="detail-close" aria-label="Chiudi" (click)="close()">
+      <button type="button" class="detail-close" aria-label="Chiudi" (click)="onCloseClick()">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
           <path d="m6 6 12 12M18 6 6 18" />
         </svg>
