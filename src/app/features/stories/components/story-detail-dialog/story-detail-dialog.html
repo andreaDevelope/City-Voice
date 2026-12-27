@@ -7,16 +7,16 @@
   [attr.aria-label]="story() ? null : 'Dettaglio storia'"
   (close)="onClose()"
 >
-  <header class="detail-toolbar">
-    <span class="detail-handle" aria-hidden="true"></span>
-    <button type="button" class="detail-close" aria-label="Chiudi" (click)="close()">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="m6 6 12 12M18 6 6 18" />
-      </svg>
-    </button>
-  </header>
-
   <div class="detail-scroll" role="region" aria-label="Contenuto del dettaglio" tabindex="0">
+    <header class="detail-toolbar">
+      <span class="detail-handle" aria-hidden="true"></span>
+      <button type="button" class="detail-close" aria-label="Chiudi" (click)="close()">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="m6 6 12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </header>
+
     @if (errorMessage(); as message) {
       <p class="detail-message" role="alert">{{ message }}</p>
     } @else if (story(); as s) {

@@ -29,7 +29,7 @@
   --spring: cubic-bezier(0.21, 0.71, 0.34, 1);
 }
 
-// Mobile: bottom sheet; desktop: centred. The toolbar stays outside the scroll area.
+// Mobile: bottom sheet; desktop: centred. The toolbar sticks to the top of the scroll area.
 .story-detail {
   --gutter: clamp(var(--space-4), 4.8vw, var(--space-10));
   --start: max(var(--gutter), env(safe-area-inset-left));
@@ -103,18 +103,23 @@
   }
 }
 
+// Sticky inside the scroll area: the content passes under it, blurred
 .detail-toolbar {
-  position: relative;
+  position: sticky;
+  top: 0;
+  // Above the hero, which is positioned and comes later in the DOM
+  z-index: 1;
   display: flex;
-  flex: none;
   align-items: center;
   justify-content: flex-end;
   padding: var(--space-4) var(--end) var(--space-2) var(--start);
   border-bottom: 1px solid var(--border-subtle);
+  background: color-mix(in srgb, var(--sfondo-secondario) 55%, transparent);
+  backdrop-filter: blur(10px);
 
   .is-story & {
     border-color: var(--story-rule);
-    background: var(--story-deep);
+    background: color-mix(in srgb, var(--story-deep) 55%, transparent);
   }
 
   @include da-desktop {
