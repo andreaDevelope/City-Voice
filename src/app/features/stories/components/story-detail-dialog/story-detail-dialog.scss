@@ -60,6 +60,15 @@
     animation: detail-rise 640ms var(--spring) both;
   }
 
+  // Set by close(), which waits for this animation before closing the dialog
+  &[open].is-closing {
+    animation: detail-sink 260ms ease-in both;
+
+    &::backdrop {
+      animation: detail-fade 260ms ease-in reverse both;
+    }
+  }
+
   &::backdrop {
     // Literal on purpose: older browsers do not let ::backdrop inherit custom properties
     background: rgb(5 4 4 / 76%);
@@ -99,6 +108,10 @@
     // animation-name, not a custom property: Angular renames keyframes only where they are used
     &[open] {
       animation-name: detail-scale;
+    }
+
+    &[open].is-closing {
+      animation-name: detail-shrink;
     }
   }
 }
@@ -663,6 +676,20 @@
   }
 }
 
+@keyframes detail-sink {
+  to {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+@keyframes detail-shrink {
+  to {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.94);
+  }
+}
+
 @keyframes detail-fade {
   from {
     opacity: 0;
@@ -723,7 +750,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .story-detail[open],
+  .story-detail[open].is-closing,
   .story-detail::backdrop,
+  .story-detail[open].is-closing::backdrop,
   .story-detail[open] .detail-enter,
   .story-detail[open] .detail-quote-trace,
   .story-detail[open] .detail-tape::before,

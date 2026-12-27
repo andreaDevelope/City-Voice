@@ -38,6 +38,7 @@ export class StoryDetailDialog implements OnInit {
   readonly closed = output<void>();
 
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
+  private closing = false;
 
   protected readonly story = signal<StoryDetail | null>(null);
   protected readonly errorMessage = signal<string | null>(null);
@@ -83,7 +84,27 @@ export class StoryDetailDialog implements OnInit {
   }
 
   protected close(): void {
-    this.dialog().nativeElement.close();
+    if (this.closing) {
+      return;
+    }
+    this.closing = true;
+    const dialog = this.dialog().nativeElement;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      dialog.close();
+      return;
+    }
+    dialog.classList.add('is-closing');
+    // getAnimations(), not animationend: the animationend events of the children
+    // and of the backdrop bubble up to the dialog
+    Promise.all(dialog.getAnimations().map((a) => a.finished))
+      .catch(() => undefined)
+      .then(() => dialog.close());
+  }
+
+  // Esc fires cancel before close: stop the instant close, run the animated one
+  protected onCancel(event: Event): void {
+    event.preventDefault();
+    this.close();
   }
 
   // Esc and close() both end here: the parent removes the dialog

@@ -5,6 +5,7 @@
   [class.is-report]="isReport()"
   [attr.aria-labelledby]="story() ? titleId : null"
   [attr.aria-label]="story() ? null : 'Dettaglio storia'"
+  (cancel)="onCancel($event)"
   (close)="onClose()"
 >
   <div class="detail-scroll" role="region" aria-label="Contenuto del dettaglio" tabindex="0">
