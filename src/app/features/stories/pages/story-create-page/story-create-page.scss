@@ -1,15 +1,39 @@
 @use 'styles/breakpoints' as *;
 
 .create-page {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-6);
   max-width: 70rem;
   margin-inline: auto;
   padding: var(--space-8) var(--space-5) var(--space-12);
 
   @include da-wide {
     padding-inline: var(--space-8);
+  }
+
+  // Content on the left, missions panel on the right
+  @include da-desktop {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    column-gap: var(--space-8);
+    align-items: start;
+  }
+}
+
+// Same column layout the page had before the side panel
+.create-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+// Desktop only; the panel itself has no breakpoints
+.create-missions {
+  display: none;
+
+  @include da-desktop {
+    display: block;
+    position: sticky;
+    top: var(--space-6);
   }
 }
 

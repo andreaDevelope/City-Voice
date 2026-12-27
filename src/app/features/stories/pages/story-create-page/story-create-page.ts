@@ -1,6 +1,7 @@
 import {
   afterNextRender,
   Component,
+  computed,
   effect,
   ElementRef,
   inject,
@@ -23,6 +24,7 @@ import { AuthorChip } from '../../components/author-chip/author-chip';
 import { StoryForm, StoryFormValue } from '../../components/story-form/story-form';
 import { ReportForm, ReportFormValue } from '../../components/report-form/report-form';
 import { SuccessPanel } from '../../components/success-panel/success-panel';
+import { MissionsPanel } from '../../components/missions-panel/missions-panel';
 import { CategoryProgress } from '../../../profile/models/category-progress.model';
 import { BadgeUnlockedDialog } from '../../../../shared/ui/badge-unlocked-dialog/badge-unlocked-dialog';
 import { UnlockedBadge } from '../../../../shared/ui/badge-unlocked-dialog/models/unlocked-badge.model';
@@ -38,6 +40,7 @@ type Step = 'choice' | StoryType | 'success';
     StoryForm,
     ReportForm,
     SuccessPanel,
+    MissionsPanel,
     BadgeUnlockedDialog,
     NgTemplateOutlet,
   ],
@@ -62,6 +65,11 @@ export class StoryCreatePage {
   protected readonly unlocked = signal<UnlockedBadge[]>([]);
   private readonly pendingPublish = signal(false);
   protected readonly highlightSubmit = signal(false);
+  protected readonly isLoggedIn = this.auth.isLoggedIn;
+  // After a submission the response carries fresh progress; before it, the one loaded on login
+  protected readonly missionsProgress = computed(
+    () => this.result()?.badgeProgress ?? this.previousProgress(),
+  );
 
   constructor() {
     effect(() => {

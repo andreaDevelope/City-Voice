@@ -1,0 +1,154 @@
+@use 'styles/mission-categories' as *;
+
+:host {
+  // Values from the design mock that have no project token
+  --panel-shadow: 0 0.75rem 2.25rem rgb(0 0 0 / 28%);
+  --title-size: 1.6875rem;
+  --title-tracking: -0.057em;
+  --accent-bar-height: 2px;
+  --row-enter: 380ms cubic-bezier(0.2, 0.75, 0.3, 1);
+
+  display: block;
+}
+
+.missions-panel {
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--sfondo-secondario);
+  box-shadow: var(--panel-shadow);
+  font-size: var(--font-size-body);
+}
+
+.missions-header {
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  border-bottom: 1px solid var(--border-subtle);
+  background: linear-gradient(120deg, var(--panel-highlight-top), transparent);
+
+  // Short red bar above the title
+  &::before {
+    content: '';
+    display: block;
+    width: var(--space-5);
+    height: var(--accent-bar-height);
+    margin-bottom: var(--space-3);
+    border-radius: var(--radius-pill);
+    background: var(--rosso-azione);
+  }
+
+  h2 {
+    font-size: var(--title-size);
+    font-weight: var(--font-weight-display);
+    letter-spacing: var(--title-tracking);
+    line-height: var(--line-height-title);
+  }
+
+  p {
+    margin-top: var(--space-1);
+    color: var(--testo-secondario);
+    font-size: var(--font-size-small);
+    text-wrap: pretty;
+  }
+}
+
+.missions-list {
+  padding-inline: var(--space-5);
+}
+
+.mission-row {
+  --medallion-size: 2.75rem;
+  --row-delay: 35ms;
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-3);
+  padding-block: var(--space-4);
+  animation: mission-row-in var(--row-enter) var(--row-delay) both;
+
+  @include category-color;
+
+  // No progress to show: grey like the locked medallion
+  &.is-locked[data-category] {
+    --category-color: var(--testo-discreto);
+  }
+
+  & + & {
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  // Rows enter one after the other
+  &:nth-child(2) {
+    --row-delay: 95ms;
+  }
+  &:nth-child(3) {
+    --row-delay: 155ms;
+  }
+  &:nth-child(4) {
+    --row-delay: 215ms;
+  }
+
+  // Set on the host itself: progress-dots declares its default there, which beats inheritance
+  app-progress-dots {
+    --dot-color: var(--category-color);
+
+    display: block;
+    margin-top: var(--space-2);
+  }
+
+  &.is-locked .mission-target {
+    color: var(--testo-secondario);
+  }
+}
+
+.mission-label {
+  color: var(--category-color);
+  font-size: var(--font-size-micro);
+  font-weight: var(--font-weight-heavy);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.mission-target {
+  color: var(--testo-principale);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-heavy);
+  overflow-wrap: anywhere;
+}
+
+.mission-next {
+  margin-top: var(--space-1);
+  color: var(--testo-discreto);
+  font-size: var(--font-size-small);
+  overflow-wrap: anywhere;
+
+  span {
+    color: var(--testo-secondario);
+  }
+}
+
+.missions-anonymous-note {
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--border-subtle);
+  background: var(--panel-highlight-top);
+  color: var(--testo-secondario);
+  font-size: var(--font-size-small);
+  text-wrap: pretty;
+}
+
+@keyframes mission-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-2));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mission-row {
+    animation: none;
+  }
+}

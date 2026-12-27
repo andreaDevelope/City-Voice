@@ -1,0 +1,41 @@
+<aside class="missions-panel" aria-labelledby="missions-panel-title">
+  <header class="missions-header">
+    <h2 id="missions-panel-title">Le tue missioni</h2>
+    <p>Ogni contributo ti avvicina al prossimo badge.</p>
+  </header>
+
+  <ul class="missions-list" role="list">
+    @for (row of rows(); track row.category) {
+      <!-- Real progress only for a logged-in user whose progress loaded; otherwise the hint -->
+      @let p = showProgress() ? row.progress : undefined;
+      <li class="mission-row" [class.is-locked]="!p" [attr.data-category]="row.category">
+        <app-badge-medallion
+          [category]="row.category"
+          [level]="p ? p.currentBadge.sequenceOrder : 1"
+          [locked]="!p"
+        />
+        <div class="mission-details">
+          <p class="mission-label">{{ row.meta.label }}</p>
+          @if (p) {
+            <h3 class="mission-target">{{ p.currentBadge.name }}</h3>
+            <app-progress-dots
+              [counter]="p.counter"
+              [threshold]="p.currentBadge.missionThreshold"
+            />
+            @if (p.nextBadge; as next) {
+              <p class="mission-next">
+                Prossimo: <span>{{ next.name }}</span>
+              </p>
+            }
+          } @else {
+            <p class="mission-target">{{ row.meta.hint }}</p>
+          }
+        </div>
+      </li>
+    }
+  </ul>
+
+  @if (!loggedIn()) {
+    <p class="missions-anonymous-note">Pubblica la tua prima storia per iniziare le missioni.</p>
+  }
+</aside>
