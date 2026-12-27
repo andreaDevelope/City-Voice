@@ -122,6 +122,41 @@
   text-wrap: pretty;
 }
 
+// Undoes the global button look, so the title still reads as a heading
+.story-card .story-open {
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.story-card .story-open:active {
+  scale: none;
+}
+
+// The button removes its own outline: the whole card shows the keyboard focus
+.story-card .story-open:focus-visible {
+  outline: none;
+}
+
+// Covers the whole card: .card-content is the positioned ancestor, so -1px
+// reaches the outer edge of the card border
+.story-card .story-open::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: var(--radius-card);
+}
+
+.story-card:has(.story-open:focus-visible) {
+  outline: 2px solid var(--rosso-azione);
+  outline-offset: 2px;
+}
+
 .story-card .story-preview {
   display: -webkit-box;
   -webkit-box-orient: vertical;

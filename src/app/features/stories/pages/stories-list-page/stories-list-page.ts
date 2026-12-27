@@ -12,6 +12,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { Subject, Subscription, distinctUntilChanged, map, of, switchMap, timer } from 'rxjs';
 import { StoryCard } from '../../components/story-card/story-card';
+import { StoryDetailDialog } from '../../components/story-detail-dialog/story-detail-dialog';
 import { DesktopButtonDrawer } from '../../../../shared/ui/desktop-buttons/desktop-button-drawer';
 import { StoryService } from '../../services/story.service';
 import { CategoryCount, StoryCardItem } from '../../models/story-feed';
@@ -34,7 +35,7 @@ interface SearchInput {
 @Component({
   standalone: true,
   selector: 'app-stories-list',
-  imports: [StoryCard, RouterLink, DesktopButtonDrawer],
+  imports: [StoryCard, RouterLink, DesktopButtonDrawer, StoryDetailDialog],
   templateUrl: './stories-list-page.html',
   styleUrl: './stories-list-page.scss',
 })
@@ -63,6 +64,7 @@ export class StoriesList implements OnInit {
   protected readonly hasNext = signal(false);
   protected readonly loading = signal(false);
   protected readonly loadError = signal(false);
+  protected readonly openStoryId = signal<string | null>(null);
 
   private readonly search$ = new Subject<SearchInput>();
   private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput');
@@ -183,6 +185,14 @@ export class StoriesList implements OnInit {
           this.loading.set(false);
         },
       });
+  }
+
+  protected openStory(id: string): void {
+    this.openStoryId.set(id);
+  }
+
+  protected closeStory(): void {
+    this.openStoryId.set(null);
   }
 
   manifestoShowMoreToggle() {

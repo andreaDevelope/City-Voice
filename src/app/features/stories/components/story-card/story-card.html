@@ -43,7 +43,11 @@
 
   <div class="card-content">
     <p class="story-type">{{ isReport() ? 'SEGNALAZIONE' : 'STORIA' }}</p>
-    <h3 class="story-title" [id]="'story-title-' + story().id">{{ story().title }}</h3>
+    <h3 class="story-title" [id]="'story-title-' + story().id">
+      <button type="button" class="story-open" aria-haspopup="dialog" (click)="open.emit()">
+        {{ story().title }}
+      </button>
+    </h3>
     @if (story().preview) {
       <p class="story-preview">{{ story().preview }}</p>
     }

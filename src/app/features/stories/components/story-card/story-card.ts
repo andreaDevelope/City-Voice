@@ -1,5 +1,5 @@
 import { DatePipe } from '@angular/common';
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, input, output } from '@angular/core';
 import { MISSION_CATEGORY_META } from '../../../profile/constants/mission-category-meta';
 import { Avatar } from '../../../../shared/ui/avatar/avatar';
 import { toRoman } from '../../../../shared/utils/to-roman';
@@ -14,6 +14,7 @@ import { REPORT_CATEGORY_META } from '../../constants/report-category-meta';
 })
 export class StoryCard {
   readonly story = input.required<StoryCardItem>();
+  readonly open = output<void>();
   protected readonly categoryMeta = REPORT_CATEGORY_META;
 
   protected readonly isReport = computed(() => this.story().type === 'REPORT');
