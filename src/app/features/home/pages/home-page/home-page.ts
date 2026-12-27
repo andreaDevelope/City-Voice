@@ -20,6 +20,7 @@ import { StatsService } from '../../services/stats.service';
 import { StoryService } from '../../../stories/services/story.service';
 import { StoryCardItem } from '../../../stories/models/story-feed';
 import { REPORT_CATEGORY_META } from '../../../stories/constants/report-category-meta';
+import { StoryDetailDialog } from '../../../stories/components/story-detail-dialog/story-detail-dialog';
 
 const LATEST_STORIES_COUNT = 3;
 
@@ -32,7 +33,7 @@ interface HomeHeroSlide {
 @Component({
   standalone: true,
   selector: 'app-home',
-  imports: [DesktopButtonDrawer, DesktopButtonFancy, RouterLink, DatePipe],
+  imports: [DesktopButtonDrawer, DesktopButtonFancy, RouterLink, DatePipe, StoryDetailDialog],
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss',
 })
@@ -46,6 +47,7 @@ export class Home implements OnDestroy {
 
   latestStories = signal<StoryCardItem[] | null>(null);
   latestError = signal(false);
+  protected readonly openStoryId = signal<string | null>(null);
 
   readonly signature: AppSignature = {
     location: 'ROMA',
@@ -143,6 +145,14 @@ export class Home implements OnDestroy {
     return item.type === 'REPORT' && item.category
       ? REPORT_CATEGORY_META[item.category].label
       : 'Storia';
+  }
+
+  protected openStory(id: string): void {
+    this.openStoryId.set(id);
+  }
+
+  protected closeStory(): void {
+    this.openStoryId.set(null);
   }
 
   ngOnDestroy() {

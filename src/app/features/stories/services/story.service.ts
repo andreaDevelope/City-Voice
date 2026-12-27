@@ -5,6 +5,7 @@ import { CreateStoryRequest, StoryResponse } from '../models/story-submission';
 import { CategoryCount, PageResponse, StoryCardItem } from '../models/story-feed';
 import { MyStoriesSummary } from '../models/my-stories-summary';
 import { MyStoryItem } from '../models/my-story';
+import { StoryDetail } from '../models/story-detail';
 
 @Injectable({
   providedIn: 'root',
@@ -32,6 +33,10 @@ export class StoryService {
 
   getCategoryCounts() {
     return this.http.get<CategoryCount[]>(`${this.publicStoriesUrl}/categories`);
+  }
+
+  getPublicStory(id: string) {
+    return this.http.get<StoryDetail>(`${this.publicStoriesUrl}/${id}`);
   }
 
   getMySummary() {

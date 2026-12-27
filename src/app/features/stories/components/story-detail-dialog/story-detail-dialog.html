@@ -1,0 +1,194 @@
+<dialog
+  #dialog
+  class="story-detail"
+  [class.is-story]="!isReport()"
+  [class.is-report]="isReport()"
+  [attr.aria-labelledby]="story() ? titleId : null"
+  [attr.aria-label]="story() ? null : 'Dettaglio storia'"
+  (close)="onClose()"
+>
+  <header class="detail-toolbar">
+    <span class="detail-handle" aria-hidden="true"></span>
+    <button type="button" class="detail-close" aria-label="Chiudi" (click)="close()">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </svg>
+    </button>
+  </header>
+
+  <div class="detail-scroll" role="region" aria-label="Contenuto del dettaglio" tabindex="0">
+    @if (errorMessage(); as message) {
+      <p class="detail-message" role="alert">{{ message }}</p>
+    } @else if (story(); as s) {
+      <article class="detail-article">
+        <header class="detail-hero">
+          @if (isReport()) {
+            <span class="detail-tape" aria-hidden="true"></span>
+          } @else {
+            <svg class="detail-quotes" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <defs>
+                <mask
+                  [attr.id]="quotesMaskId"
+                  maskUnits="userSpaceOnUse"
+                  x="0"
+                  y="0"
+                  width="24"
+                  height="24"
+                >
+                  <!-- White = visible: the two rects grow to draw the quotes in -->
+                  <rect
+                    class="detail-quote-trace"
+                    x="0"
+                    y="0"
+                    width="12"
+                    height="24"
+                    fill="#fff"
+                    stroke="none"
+                  />
+                  <rect
+                    class="detail-quote-trace"
+                    x="12"
+                    y="0"
+                    width="12"
+                    height="24"
+                    fill="#fff"
+                    stroke="none"
+                  />
+                </mask>
+              </defs>
+              <path
+                [attr.mask]="'url(#' + quotesMaskId + ')'"
+                d="m6.6 6.6-5 5.4 5 5.4m4.5-10.8-5 5.4 5 5.4m1.8-10.8 5 5.4-5 5.4m4.5-10.8 5 5.4-5 5.4"
+              />
+            </svg>
+          }
+
+          <div class="detail-meta detail-enter">
+            @if (isReport()) {
+              <span class="detail-type">Segnalazione</span>
+              <span class="detail-stamp" aria-hidden="true">Dossier</span>
+            } @else {
+              <span class="detail-type">Storia</span>
+              <time [attr.datetime]="s.createdAt">{{ s.createdAt | date: 'd MMM y' }}</time>
+            }
+          </div>
+          <h2 class="detail-title detail-enter" [id]="titleId">{{ s.title }}</h2>
+
+          @if (isReport()) {
+            <dl class="detail-report-meta detail-enter">
+              <div class="detail-field">
+                <dt>Categoria</dt>
+                <dd class="detail-category">
+                  @if (categoryMeta(); as c) {
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      @for (d of c.iconPaths; track d) {
+                        <path [attr.d]="d" />
+                      }
+                    </svg>
+                    {{ c.label }}
+                  } @else {
+                    –
+                  }
+                </dd>
+              </div>
+              <div class="detail-field">
+                <dt>Quartiere</dt>
+                <dd>{{ s.district ?? '–' }}</dd>
+              </div>
+              <div class="detail-field">
+                <dt>Municipio</dt>
+                <dd>
+                  @if (s.municipio) {
+                    {{ s.municipio }} – {{ s.municipioLabel }}
+                  } @else {
+                    –
+                  }
+                </dd>
+              </div>
+              <div class="detail-field">
+                <dt>Data</dt>
+                <dd>
+                  <time [attr.datetime]="s.createdAt">{{ s.createdAt | date: 'd MMM y' }}</time>
+                </dd>
+              </div>
+            </dl>
+          }
+        </header>
+
+        <!-- One author block: under the hero for a story, after the text for a report -->
+        <div class="detail-author detail-enter">
+          <div class="detail-identity">
+            <app-avatar [symbol]="s.author.symbol" [color]="s.author.color" />
+            <div>
+              @if (isReport()) {
+                <p class="detail-author-label">Autore anonimo</p>
+                <p class="detail-username">&#64;{{ s.author.username }}</p>
+              } @else {
+                <p class="detail-username">
+                  <span class="detail-author-verb">Racconta </span>&#64;{{ s.author.username }}
+                </p>
+              }
+            </div>
+          </div>
+          @if (badges().length > 0) {
+            <ul class="detail-badges" role="list" aria-label="Badge in evidenza dell'autore">
+              @for (badge of badges(); track badge.id) {
+                <li>
+                  <span class="detail-visually-hidden">{{ badge.label }}</span>
+                  <app-badge-medallion [category]="badge.category" [level]="badge.sequenceOrder" />
+                </li>
+              }
+            </ul>
+          }
+        </div>
+
+        <div class="detail-reading">
+          @if (s.description) {
+            <p class="detail-lead detail-enter">{{ s.description }}</p>
+          }
+          @if (s.storyContent) {
+            <section class="detail-copy detail-enter" [attr.aria-labelledby]="copyTitleId">
+              <h3 class="detail-section-label" [id]="copyTitleId">
+                {{ isReport() ? 'Il resoconto' : 'Il racconto' }}
+              </h3>
+              <div class="detail-prose">{{ s.storyContent }}</div>
+            </section>
+          }
+        </div>
+
+        <!-- Counts only, not controls -->
+        <footer class="detail-footer detail-enter">
+          <p class="detail-section-label" aria-hidden="true">Reazioni</p>
+          <ul class="detail-counts" role="list" aria-label="Reazioni e commenti">
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path
+                  d="M7 10v10H4V10h3Zm0 0 4-7c2 0 3 1 3 3l-1 4h5a2 2 0 0 1 2 2.4l-1.5 6a2 2 0 0 1-2 1.6H7"
+                />
+              </svg>
+              {{ s.likes }}<span class="detail-visually-hidden"> mi piace</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path
+                  d="M7 14V4H4v10h3Zm0 0 4 7c2 0 3-1 3-3l-1-4h5a2 2 0 0 0 2-2.4l-1.5-6a2 2 0 0 0-2-1.6H7"
+                />
+              </svg>
+              {{ s.dislikes }}<span class="detail-visually-hidden"> non mi piace</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path
+                  d="M20 15a2 2 0 0 1-2 2H9l-5 4V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9ZM8 9h8m-8 4h5"
+                />
+              </svg>
+              {{ s.comments }}<span class="detail-visually-hidden"> commenti</span>
+            </li>
+          </ul>
+        </footer>
+      </article>
+    } @else {
+      <p class="detail-message" role="status">Caricamento…</p>
+    }
+  </div>
+</dialog>

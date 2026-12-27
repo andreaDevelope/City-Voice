@@ -206,10 +206,12 @@
   }
 
   .latest-item {
+    position: relative;
     border-radius: 0.8rem;
     padding: 1rem;
     border: 1px solid var(--border-subtle);
     background: linear-gradient(to bottom, var(--panel-highlight-top), rgba(255, 255, 255, 0));
+    transition: background-color var(--transition-time);
     .item-header {
       h3 {
         font-size: 1rem;
@@ -229,6 +231,44 @@
     }
     & + .latest-item {
       margin-top: 0.75rem;
+    }
+
+    &:hover {
+      background-color: color-mix(in srgb, var(--testo-principale) 4%, transparent);
+    }
+
+    // The button removes its own outline: the whole card shows the keyboard focus
+    &:has(.latest-open:focus-visible) {
+      outline: 2px solid var(--rosso-azione);
+      outline-offset: 2px;
+    }
+
+    // Undoes the global button look, so the title still reads as a heading
+    .latest-open {
+      width: auto;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+
+      &:active {
+        scale: none;
+      }
+
+      &:focus-visible {
+        outline: none;
+      }
+
+      // Stretches the click area over the whole card; same radius as the card
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 0.8rem;
+      }
     }
   }
 

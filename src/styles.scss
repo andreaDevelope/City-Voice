@@ -236,6 +236,9 @@ h6 {
   --line-height-body: 1.85;
   --line-height-title: 1.12;
   --tracking-label: 0.14em;
+  // System font stacks, nothing to load; used only where a component wants a distinct voice
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
 
   // Layout
   --control-height: 2.875rem;
