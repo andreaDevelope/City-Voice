@@ -465,15 +465,25 @@
   flex-direction: column;
   background-color: var(--sfondo-secondario);
   transform: translateY(100%);
+  visibility: hidden;
   position: fixed;
   bottom: 0;
   z-index: 999;
   border-top-left-radius: 2rem;
   border-top-right-radius: 2rem;
+  // Closing: slides down, then hides once off screen (out of Tab order and screen readers)
+  transition:
+    transform 260ms ease-in,
+    visibility 0s 260ms;
 }
 
 .manifesto-show-more-open {
-  animation: manifestoShowMoreIn 0.5s ease forwards;
+  transform: none;
+  visibility: visible;
+  // Opening as before: 250ms wait, then 250ms rise; visible at once
+  transition:
+    transform 250ms ease 250ms,
+    visibility 0s;
 }
 
 .is-manifesto-open {
@@ -523,12 +533,10 @@
   }
 }
 
-@keyframes manifestoShowMoreIn {
-  50% {
-    transform: translateY(100%);
-  }
-  100% {
-    transform: translateY(0);
+@media (prefers-reduced-motion: reduce) {
+  .manifesto-show-more-close,
+  .manifesto-show-more-open {
+    transition: none;
   }
 }
 
